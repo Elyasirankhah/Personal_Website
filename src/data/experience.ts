@@ -11,16 +11,6 @@ export const appointments: Entry[] = [
     organization: "Yale University, New Haven, CT",
   },
   {
-    period: "Feb 2025 — Nov 2025",
-    title: "Founder",
-    organization: "InterGradAI",
-  },
-  {
-    period: "Sep 2024 — Jan 2025",
-    title: "Founder",
-    organization: "Kallehpuk",
-  },
-  {
     period: "Jan 2022 — Nov 2025",
     title: "Researcher",
     organization: "University of Massachusetts Lowell",
