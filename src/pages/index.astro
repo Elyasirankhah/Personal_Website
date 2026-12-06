@@ -1,0 +1,329 @@
+---
+import Base from "@/layouts/Base.astro";
+import Icon from "@/components/Icon.astro";
+import ProjectFigure from "@/components/ProjectFigure.astro";
+import Portrait from "@/components/Portrait.astro";
+import ProfileLinks from "@/components/ProfileLinks.astro";
+import StoryCard from "@/components/StoryCard.astro";
+import WorkText from "@/components/WorkText.astro";
+import { stories } from "@/data/media";
+import { site } from "@/data/site";
+import { projects } from "@/data/work";
+
+---
+
+<Base>
+  <section class="hero" aria-labelledby="identity">
+    <div class="shell hero-layout">
+    <div class="hero-portrait" data-enter>
+      <Portrait href="/experience" priority class="hero-mark" plate="Plate I" />
+    </div>
+    <div class="hero-identity">
+      <h1 id="identity" class="hero-name" data-enter>
+        {site.name}<span class="credential">, {site.credential}</span>
+      </h1>
+      <p class="hero-role" data-enter>
+        AI Research Scientist <span class="amp">&amp;</span> Applied AI Engineer
+      </p>
+      <p class="hero-affiliation" data-enter>
+        <span>{site.affiliation.title} at</span>
+        <strong>{site.affiliation.institution}</strong>
+      </p>
+      <p class="hero-summary" data-enter>{site.summary}</p>
+      <div class="hero-actions" data-enter>
+        <a class="action" href="/work">
+          Projects
+          <Icon name="arrow-up-right" />
+        </a>
+        <a class="action-quiet u-link" href={site.resume} target="_blank" rel="noopener noreferrer">
+          Résumé
+          <Icon name="arrow-down" />
+          <span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </div>
+      <div class="hero-profiles" data-enter>
+        <ProfileLinks email />
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="projects">
+    <div class="shell">
+      <div class="section-head" data-reveal>
+        <h2 id="projects" class="title-3">Projects</h2>
+        <a class="arrow-link u-link" href="/work">
+          All projects
+          <Icon name="arrow-up-right" size={14} />
+        </a>
+      </div>
+
+      <div class="work-slider" data-slider>
+        <div class="slider-stage">
+          <div class="slider-viewport">
+            <div class="slider-track" data-slider-track>
+              {
+                projects.map((project, index) => (
+                  <article class="work slider-slide" data-slide aria-hidden={index < 2 ? "false" : "true"}>
+                    <a class="plate-link" href={`/work/${project.slug}`} tabindex="-1" aria-hidden="true">
+                      <ProjectFigure project={project} decorative />
+                    </a>
+                    <WorkText project={project} />
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+          <div class="slider-arrows">
+            <button type="button" class="slider-arrow" data-slider-prev aria-label="Previous project">
+              <Icon name="arrow-left" size={16} />
+            </button>
+            <button type="button" class="slider-arrow" data-slider-next aria-label="Next project">
+              <Icon name="arrow-right" size={16} />
+            </button>
+          </div>
+        </div>
+        <div class="slider-dots" role="tablist" aria-label="Projects">
+          {
+            projects.map((project, index) => (
+              <button
+                type="button"
+                class="slider-dot"
+                data-dot
+                role="tab"
+                aria-current={index === 0 ? "true" : "false"}
+                aria-label={project.title}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="media">
+    <div class="shell">
+      <div class="section-head" data-reveal>
+        <h2 id="media" class="title-3">Media</h2>
+        <a class="arrow-link u-link" href="/media">
+          All media
+          <Icon name="arrow-up-right" size={14} />
+        </a>
+      </div>
+      {
+        stories[0] && (
+          <div class="media-lead">
+            <a class="media-photo" href={stories[0].href} target="_blank" rel="noopener noreferrer" aria-label={`${stories[0].imageAlt ?? stories[0].title} (opens in a new tab)`}>
+              <img src={stories[0].image} alt="" />
+            </a>
+            <StoryCard story={stories[0]} />
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-label="More">
+    <div class="shell directory">
+      <nav class="directory-index" aria-label="More">
+        {
+          [
+            { href: "/publications", title: "Publications", text: "Journal articles, conference papers and preprints, with code and citations." },
+            { href: "/experience", title: "Experience", text: "Appointments and education." },
+            { href: "/media", title: "Media", text: "A symposium talk and a UMass Lowell news story." },
+          ].map((item) => (
+            <a class="directory-link" href={item.href} data-reveal>
+              <span class="title-2">{item.title}</span>
+              <span class="directory-text">{item.text}</span>
+              <Icon name="arrow-up-right" size={18} />
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .work-slider {
+    display: grid;
+    gap: var(--s-5);
+    width: 100%;
+    min-width: 0;
+    margin-inline: auto;
+  }
+
+  .slider-stage,
+  .slider-viewport {
+    min-width: 0;
+  }
+
+  .slider-stage {
+    position: relative;
+    container-type: inline-size;
+  }
+
+  .slider-viewport {
+    overflow: hidden;
+  }
+
+  .slider-track {
+    display: flex;
+    align-items: stretch;
+    gap: var(--gutter);
+    transition: transform 700ms var(--ease-inout);
+  }
+
+  .slider-slide {
+    flex: 0 0 calc((100% - var(--gutter)) / 2);
+    min-width: 0;
+  }
+
+  .slider-slide .plate-link {
+    width: 88%;
+    margin-inline: auto;
+    margin-bottom: var(--s-4);
+  }
+
+  .slider-slide :global(.plate) {
+    border-radius: 36px;
+  }
+
+  .slider-slide .work-title {
+    font-size: var(--step-2);
+  }
+
+  .slider-arrows {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc((100cqw - var(--gutter)) * 9 / 32 * 0.88);
+    padding: 0 14px;
+    pointer-events: none;
+  }
+
+  @media (max-width: 999px) {
+    .slider-slide {
+      flex-basis: 100%;
+    }
+
+    .slider-arrows {
+      height: calc(100cqw * 9 / 16 * 0.88);
+    }
+  }
+
+  .slider-dots {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+
+  .slider-dot {
+    width: 18px;
+    height: 2px;
+    padding: 0;
+    border: 0;
+    background: var(--rule-strong);
+    cursor: pointer;
+  }
+
+  .slider-dot[aria-current="true"] {
+    width: 36px;
+    background: var(--ice);
+  }
+
+  .slider-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--obsidian) 78%, transparent);
+    color: var(--platinum);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .slider-arrow:hover {
+    border-color: var(--platinum);
+    background: var(--obsidian);
+  }
+
+  .media-lead {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+
+  .media-photo {
+    grid-column: 1 / span 5;
+    display: block;
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--graphite);
+  }
+
+  .media-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .media-lead :global(.story) {
+    grid-column: 7 / -1;
+  }
+
+  .directory-index {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    border-top: 1px solid var(--rule);
+  }
+
+  .directory-link {
+    position: relative;
+    display: grid;
+    gap: var(--s-2);
+    padding: var(--s-5) var(--s-7) var(--s-5) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .directory-link :global(svg) {
+    position: absolute;
+    right: 0;
+    top: var(--s-5);
+    color: var(--titanium);
+    transition:
+      transform var(--dur-2) var(--ease-out),
+      color var(--dur-1) linear;
+  }
+
+  .directory-link:hover :global(svg),
+  .directory-link:focus-visible :global(svg) {
+    color: var(--ice);
+    transform: translate(3px, -3px);
+  }
+
+  .directory-text {
+    color: var(--titanium);
+    max-width: 34ch;
+  }
+
+  @media (max-width: 999px) {
+    .media-lead,
+    .directory-index {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+</style>

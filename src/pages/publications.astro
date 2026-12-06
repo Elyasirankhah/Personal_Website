@@ -1,0 +1,81 @@
+---
+import Base from "@/layouts/Base.astro";
+import Entry from "@/components/PublicationEntry.astro";
+import { publications, publicationTypes, software } from "@/data/publications";
+
+const papers = publications.filter((item) => item.type !== "software");
+const years = [...new Set(papers.map((item) => item.year))].sort((a, b) => Number(b) - Number(a));
+const typeLabel = Object.fromEntries(publicationTypes.map((item) => [item.id, item.label]));
+---
+
+<Base title="Publications" description="Publications by Elyas Irankhah: journal articles, conference papers and preprints.">
+  <h1 class="visually-hidden">Publications</h1>
+  <section class="shell index" data-publications aria-label="Publications">
+    {
+      years.map((year) => (
+        <div class="year-group" data-year-group>
+          <h2 class="year">{year}</h2>
+          <ol class="entries">
+            {papers.filter((item) => item.year === year).map((item) => (
+              <Entry item={item} label={typeLabel[item.type]} />
+            ))}
+          </ol>
+        </div>
+      ))
+    }
+    <div class="year-group" data-year-group>
+      <h2 class="year">Software</h2>
+      <ol class="entries">
+        {software.map((item) => (
+          <Entry item={item} label={typeLabel[item.type]} />
+        ))}
+      </ol>
+    </div>
+  </section>
+  <div style="height: clamp(64px, 8vw, 144px)"></div>
+</Base>
+
+<style>
+  .index {
+    padding-top: clamp(var(--s-7), 7vw, var(--s-9));
+  }
+
+  .year-group {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-bottom: var(--s-8);
+  }
+
+  .year {
+    grid-column: 1 / span 2;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-5));
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--step-2);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--titanium);
+  }
+
+  .entries {
+    grid-column: 3 / -1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  @media (max-width: 999px) {
+    .year-group {
+      display: block;
+    }
+
+    .year {
+      position: static;
+      margin-bottom: var(--s-4);
+    }
+  }
+</style>

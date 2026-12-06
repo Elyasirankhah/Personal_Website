@@ -1,0 +1,44 @@
+---
+import Icon from "./Icon.astro";
+import ProfileLinks from "./ProfileLinks.astro";
+import { site } from "@/data/site";
+
+interface Props {
+  contact?: boolean;
+}
+
+const { contact = true } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class:list={["site-footer", { "is-compact": !contact }]}>
+  <div class="shell">
+    {
+      contact && (
+        <div class="footer-main">
+          <div class="footer-contact" data-reveal>
+            <p class="label">Contact</p>
+            <a class="footer-email u-link" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+            <p class="footer-interests">Research collaborations · Industry opportunities · Applied AI</p>
+          </div>
+          <div class="footer-side" data-reveal>
+            <div>
+              <p class="label footer-side-label">Elsewhere</p>
+              <ProfileLinks />
+            </div>
+            <a href={site.resume} class="action footer-resume" target="_blank" rel="noopener noreferrer">
+              Résumé
+              <Icon name="arrow-down" />
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+      )
+    }
+    <div class="footer-base meta">
+      <span>© {year} {site.name}</span>
+    </div>
+  </div>
+</footer>

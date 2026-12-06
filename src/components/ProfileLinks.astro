@@ -1,0 +1,38 @@
+---
+import BrandIcon from "./BrandIcon.astro";
+import Icon from "./Icon.astro";
+import { allProfiles, site } from "@/data/site";
+
+interface Props {
+  class?: string;
+  label?: string;
+  email?: boolean;
+}
+
+const { class: className, label = "Profiles", email = false } = Astro.props;
+---
+
+<ul class:list={["profiles", className]} aria-label={label}>
+  {
+    email && (
+      <li>
+        <a href={`mailto:${site.email}`}>
+          <BrandIcon name="email" />
+          Email
+        </a>
+      </li>
+    )
+  }
+  {
+    allProfiles().map((profile) => (
+      <li>
+        <a href={profile.href} target="_blank" rel="noopener noreferrer">
+          <BrandIcon name={profile.label} />
+          {profile.label}
+          <Icon name="arrow-up-right" size={12} />
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

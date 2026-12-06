@@ -1,0 +1,66 @@
+:root {
+  --obsidian: #101216;
+  --graphite: #1c2028;
+  --graphite-2: #262b35;
+  --rule: #2c323d;
+  --rule-strong: #3c4452;
+  --platinum: #eeede8;
+  --titanium: #8d99aa;
+  --ice: #abc8f5;
+
+  --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --step-name: clamp(2.35rem, 1.2rem + 3.9vw, 4.6rem);
+  --step-3: clamp(2rem, 1.4rem + 2vw, 3.1rem);
+  --step-2: clamp(1.4rem, 1.15rem + 0.85vw, 1.95rem);
+  --step-1: clamp(1.1rem, 1.02rem + 0.3vw, 1.3rem);
+  --step-0: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
+  --step-mono: 0.75rem;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 144px;
+
+  --margin: clamp(20px, 4vw, 56px);
+  --gutter: 24px;
+  --max: 1440px;
+  --header-h: 64px;
+  --measure: 62ch;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 160ms;
+  --dur-2: 320ms;
+  --dur-3: 700ms;
+
+  --z-art: 0;
+  --z-content: 1;
+  --z-header: 20;
+  --z-skip: 100;
+}
+
+html[data-theme="light"] {
+  --obsidian: #ffffff;
+  --graphite: #f2f7fd;
+  --graphite-2: #e5f0fb;
+  --rule: #d3e3f6;
+  --rule-strong: #9eb8d8;
+  --platinum: #000000;
+  --titanium: #1a2330;
+  --ice: #1563e8;
+}
+
+@media (max-width: 999px) {
+  :root {
+    --gutter: 16px;
+    --header-h: 56px;
+  }
+}

@@ -1,0 +1,75 @@
+---
+import Icon from "./Icon.astro";
+import type { Video } from "@/data/media";
+
+interface Props {
+  video: Video;
+  headingLevel?: 2 | 3;
+}
+
+const { video, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as const;
+const playable = Boolean(video.youtubeId);
+---
+
+<figure class="video">
+  <div class="video-frame" data-video={video.youtubeId} data-video-title={video.title}>
+    {
+      playable ? (
+        <img
+          src={`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <div class="video-scan" aria-hidden="true" />
+      )
+    }
+    <button
+      type="button"
+      class="video-play"
+      disabled={!playable}
+      aria-label={playable ? `Play video: ${video.title}` : `${video.title} — video not yet available`}
+    >
+      <span class="play-mark"><Icon name="play" size={18} /></span>
+    </button>
+  </div>
+  <figcaption>
+    <span class="label">
+      {video.kind}{video.duration && ` · ${video.duration}`}
+    </span>
+    <Heading class="video-title">
+      {
+        playable ? (
+          <a href={`https://www.youtube.com/watch?v=${video.youtubeId}`} target="_blank" rel="noopener noreferrer">
+            {video.title}
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        ) : (
+          video.title
+        )
+      }
+    </Heading>
+    <p class="video-desc">{video.description}</p>
+    {
+      video.related && video.related.length > 0 && (
+        <ul class="profiles">
+          {video.related.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target={link.href.startsWith("http") ? "_blank" : undefined}
+                rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              >
+                {link.label}
+                <Icon name="arrow-up-right" size={12} />
+                {link.href.startsWith("http") && <span class="visually-hidden">(opens in a new tab)</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </figcaption>
+</figure>

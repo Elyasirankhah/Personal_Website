@@ -1,0 +1,80 @@
+---
+import Icon from "./Icon.astro";
+import type { Story } from "@/data/media";
+
+interface Props {
+  story: Story;
+  headingLevel?: 2 | 3;
+}
+
+const { story, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as const;
+---
+
+<article class="story">
+  <p class="label">
+    {story.outlet} · {story.date}{story.author && ` · ${story.author}`}
+  </p>
+  <Heading class="story-title">
+    <a href={story.href} target="_blank" rel="noopener noreferrer">
+      {story.title}
+      <span class="visually-hidden">(opens in a new tab)</span>
+    </a>
+  </Heading>
+  <p class="story-summary">{story.summary}</p>
+  {
+    story.quote && (
+      <blockquote class="story-quote">
+        <p>{story.quote}</p>
+        <footer>Elyas Irankhah, quoted in the story</footer>
+      </blockquote>
+    )
+  }
+  <a class="arrow-link u-link" href={story.href} target="_blank" rel="noopener noreferrer">
+    Read the story
+    <Icon name="arrow-up-right" size={14} />
+    <span class="visually-hidden">(opens in a new tab)</span>
+  </a>
+</article>
+
+<style>
+  .story {
+    display: grid;
+    align-content: start;
+    gap: var(--s-4);
+  }
+
+  .story-title {
+    margin: 0;
+    font-size: var(--step-2);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .story-title a:hover {
+    color: var(--ice);
+  }
+
+  .story-summary,
+  .story-quote {
+    margin: 0;
+    color: var(--titanium);
+  }
+
+  .story-quote {
+    padding-left: var(--s-4);
+    border-left: 1px solid var(--rule-strong);
+  }
+
+  .story-quote p {
+    margin: 0;
+  }
+
+  .story-quote footer {
+    margin-top: var(--s-3);
+    font-family: var(--font-mono);
+    font-size: var(--step-mono);
+    letter-spacing: 0.04em;
+  }
+</style>

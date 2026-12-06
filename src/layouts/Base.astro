@@ -1,0 +1,99 @@
+---
+import "@/styles/global.css";
+import { ClientRouter } from "astro:transitions";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Sculpture from "@/components/Sculpture.astro";
+import { allProfiles, fullName, site } from "@/data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  footerContact?: boolean;
+}
+
+const {
+  title,
+  description = `${site.role}. ${site.affiliation.title}, ${site.affiliation.institution}.`,
+  footerContact = true,
+} = Astro.props;
+
+const documentTitle = title ? `${title} — ${fullName}` : `${fullName} — ${site.role}`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+const image = Astro.site ? new URL(site.portrait.src, Astro.site).toString() : undefined;
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  honorificSuffix: site.credential,
+  jobTitle: site.role,
+  email: `mailto:${site.email}`,
+  affiliation: { "@type": "Organization", name: site.affiliation.institution },
+  sameAs: allProfiles().map((profile) => profile.href),
+  ...(Astro.site ? { url: Astro.site.toString(), image } : {}),
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme="night">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101216" />
+    <title>{documentTitle}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={documentTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script is:inline data-astro-rerun>
+      (() => {
+        const root = document.documentElement;
+        const key = "ei-theme";
+        const resolve = () => {
+          try {
+            const stored = localStorage.getItem(key);
+            if (stored === "light" || stored === "night") return stored;
+          } catch (e) {}
+          return "night";
+        };
+        const theme = resolve();
+        root.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#ffffff" : "#101216");
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduce && !window.__eiBooted) {
+          root.classList.add("entering");
+          window.setTimeout(() => root.classList.remove("entering"), 2500);
+        }
+        window.__eiBooted = true;
+        const desktop = window.matchMedia("(pointer: fine) and (min-width: 1000px)").matches;
+        if (desktop && !reduce) {
+          try {
+            const c = document.createElement("canvas");
+            if (c.getContext("webgl2") || c.getContext("webgl")) root.classList.add("gl");
+          } catch (e) {}
+        }
+      })();
+    </script>
+    <ClientRouter />
+  </head>
+  <body>
+    <Sculpture />
+    <a class="skip-link" href="#content">Skip to content</a>
+    <Header />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer contact={footerContact} />
+    <script>
+      import "@/scripts/motion";
+    </script>
+  </body>
+</html>

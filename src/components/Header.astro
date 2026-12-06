@@ -1,0 +1,54 @@
+---
+import Icon from "./Icon.astro";
+import MobileMenu from "./MobileMenu.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import { site } from "@/data/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+function isCurrent(href: string, current: string) {
+  if (href === "/") return current === "/";
+  return current === href || current.startsWith(`${href}/`);
+}
+---
+
+<header class="site-header">
+  <div class="shell header-bar">
+    <a href="/" class="wordmark" aria-label={`${site.name}, home`}>
+      {site.name}
+      <span>{site.credential}</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        {
+          site.nav.map((item) => {
+            const current = isCurrent(item.href, path);
+            return (
+              <li>
+                <a href={item.href} aria-current={current ? "page" : undefined}>
+                  {current && <span class="marker" transition:name="nav-marker" />}
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="header-end">
+      <ThemeToggle />
+      <a href={site.resume} class="resume-link" target="_blank" rel="noopener noreferrer">
+        Résumé
+        <Icon name="arrow-down" size={12} />
+        <span class="visually-hidden"> (opens in a new tab)</span>
+      </a>
+      <button type="button" class="menu-button" data-menu-open aria-haspopup="dialog" aria-controls="site-menu">
+        <span class="menu-glyph" aria-hidden="true"><i></i><i></i></span>
+        <span class="menu-label">Menu</span>
+      </button>
+    </div>
+  </div>
+  <MobileMenu current={path} />
+</header>

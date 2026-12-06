@@ -1,0 +1,348 @@
+---
+import Base from "@/layouts/Base.astro";
+import Icon from "@/components/Icon.astro";
+import VideoFacade from "@/components/VideoFacade.astro";
+import { getProject, projects } from "@/data/work";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug } }));
+}
+
+const project = getProject(Astro.params.slug ?? "");
+if (!project) throw new Error(`Unknown project: ${Astro.params.slug}`);
+
+const index = projects.indexOf(project);
+const next = projects[(index + 1) % projects.length];
+
+const meta = [
+  { label: "Role", value: project.role },
+  { label: "Timeline", value: project.year },
+  { label: "Stack", value: project.stack?.join(", ") },
+  { label: "Capabilities", value: project.capabilities.join(", ") },
+].filter((item) => item.value);
+
+const videos = project.videos ?? [];
+
+const toc = [
+  ...project.sections.map((section) => section.title),
+  ...(videos.length ? ["Demonstration"] : []),
+  ...(project.contribution ? ["My contribution"] : []),
+  ...(project.links.length ? ["Source"] : []),
+];
+const anchor = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+---
+
+<Base title={project.title} description={project.statement}>
+  <article>
+    <header class="shell case-head">
+      <a href="/work" class="arrow-link u-link back" data-enter>
+        <Icon name="arrow-left" size={14} />
+        Projects
+      </a>
+      <p class="label" data-enter>{project.discipline}</p>
+      <h1 class="case-title" data-enter transition:name={`project-${project.slug}`}>{project.title}</h1>
+      <p class="lead case-statement" data-enter>{project.statement}</p>
+      <dl class="case-meta" data-enter>
+        {
+          meta.map((item) => (
+            <div>
+              <dt class="label">{item.label}</dt>
+              <dd class:list={{ "is-pending": !item.value }}>{item.value ?? "To be added"}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </header>
+
+    <div class="shell case-body">
+      <nav class="case-toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>
+          {toc.map((item) => <li><a class="u-link" href={`#${anchor(item)}`}>{item}</a></li>)}
+        </ol>
+      </nav>
+
+      <div class="case-content">
+        {
+          project.sections.map((section) => (
+            <section id={anchor(section.title)} class="case-section" data-reveal>
+              <h2 class="title-2">{section.title}</h2>
+              <div class="prose">
+                {section.body.map((p) => <p>{p}</p>)}
+              </div>
+            </section>
+          ))
+        }
+
+        {
+          videos.length > 0 && (
+            <section id="demonstration" class="case-section" data-reveal>
+              <h2 class="title-2">Demonstration</h2>
+              {
+                videos.map((video) => (
+                  <VideoFacade
+                    video={{
+                      id: `${project.slug}-${video.youtubeId}`,
+                      youtubeId: video.youtubeId,
+                      title: video.title,
+                      kind: "Demonstration",
+                      description: video.description,
+                      related: [{ label: "YouTube", href: `https://www.youtube.com/watch?v=${video.youtubeId}` }],
+                    }}
+                  />
+                ))
+              }
+            </section>
+          )
+        }
+
+        {
+          project.contribution && (
+            <section id="my-contribution" class="case-section" data-reveal>
+              <h2 class="title-2">My contribution</h2>
+              <ol class="contribution">
+                {project.contribution.map((item, i) => (
+                  <li>
+                    <span class="meta">{String(i + 1).padStart(2, "0")}</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )
+        }
+
+        {
+          project.links.length > 0 && (
+            <section id="source" class="case-section" data-reveal>
+              <h2 class="title-2">Source</h2>
+              <ul class="case-links">
+                {
+                  project.links.map((link) => (
+                    <li>
+                      <a class="action" href={link.href} target="_blank" rel="noopener noreferrer">
+                        {link.label}
+                        <Icon name="arrow-up-right" />
+                        <span class="visually-hidden"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </section>
+          )
+        }
+      </div>
+    </div>
+
+    {
+      next && next.slug !== project.slug && (
+        <a class="next-project" href={`/work/${next.slug}`}>
+          <span class="shell next-inner">
+            <span class="label">Next project</span>
+            <span class="next-title">
+              {next.title}
+              <Icon name="arrow-right" size={28} />
+            </span>
+          </span>
+        </a>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .case-head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--s-5);
+    padding-top: var(--s-7);
+    padding-bottom: var(--s-7);
+  }
+
+  .case-head > * {
+    grid-column: 1 / -1;
+  }
+
+  .back {
+    justify-self: start;
+    margin-bottom: var(--s-6);
+    color: var(--titanium);
+  }
+
+  .case-title {
+    grid-column: 1 / span 7;
+    margin: 0;
+    font-size: var(--step-name);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .case-statement {
+    grid-column: 8 / -1;
+    align-self: end;
+  }
+
+  .case-meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    margin: var(--s-6) 0 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .case-meta div {
+    padding-top: var(--s-4);
+  }
+
+  .case-meta dd {
+    margin: var(--s-2) 0 0;
+  }
+
+  .case-meta dd.is-pending {
+    color: var(--titanium);
+  }
+
+  .case-body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-bottom: clamp(var(--s-8), 8vw, var(--s-10));
+  }
+
+  .case-toc {
+    grid-column: 1 / span 3;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+  }
+
+  .case-toc ol {
+    display: grid;
+    gap: var(--s-2);
+    margin: var(--s-4) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--titanium);
+    font-size: 0.9375rem;
+  }
+
+  .case-content {
+    grid-column: 5 / -1;
+    display: grid;
+    gap: clamp(var(--s-8), 7vw, var(--s-9));
+  }
+
+  .case-section {
+    display: grid;
+    gap: var(--s-5);
+    scroll-margin-top: calc(var(--header-h) + var(--s-5));
+  }
+
+  .figure-slot {
+    margin: 0;
+  }
+
+  .figure-frame {
+    aspect-ratio: 16 / 9;
+    background:
+      linear-gradient(var(--rule), var(--rule)) 50% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--rule), var(--rule)) 0 50% / 100% 1px no-repeat,
+      var(--graphite);
+  }
+
+  .figure-slot figcaption {
+    margin-top: var(--s-3);
+  }
+
+  .contribution {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contribution li {
+    display: grid;
+    gap: var(--s-2);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--rule-strong);
+    font-size: var(--step-1);
+    letter-spacing: -0.015em;
+  }
+
+  .case-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .is-pending {
+    border-color: var(--rule-strong);
+    color: var(--titanium);
+    pointer-events: none;
+  }
+
+  .next-project {
+    display: block;
+    border-top: 1px solid var(--rule);
+    transition: background-color var(--dur-2) linear;
+  }
+
+  .next-project:hover {
+    background: var(--graphite);
+  }
+
+  .next-inner {
+    display: grid;
+    gap: var(--s-3);
+    padding-block: clamp(var(--s-7), 6vw, var(--s-9));
+  }
+
+  .next-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-5);
+    font-size: var(--step-3);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+
+  .next-title :global(svg) {
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+
+  .next-project:hover .next-title :global(svg) {
+    transform: translateX(6px);
+  }
+
+  @media (max-width: 999px) {
+    .case-head,
+    .case-body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .case-meta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: var(--s-4);
+    }
+
+    .case-toc {
+      position: static;
+      margin-bottom: var(--s-8);
+    }
+
+    .contribution {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

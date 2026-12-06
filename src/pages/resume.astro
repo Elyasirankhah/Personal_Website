@@ -1,0 +1,108 @@
+---
+import Base from "@/layouts/Base.astro";
+import Icon from "@/components/Icon.astro";
+import PageHead from "@/components/PageHead.astro";
+import { fullName, site } from "@/data/site";
+
+const sections = [
+  { href: "/experience", label: "Experience", text: "Appointments and education" },
+  { href: "/publications", label: "Publications", text: "Research index with citations" },
+  { href: "/work", label: "Projects", text: "Case studies and Softwares" },
+];
+---
+
+<Base title="Résumé" description={`Résumé of ${fullName}.`}>
+  <PageHead label="Résumé" title={fullName} lead={`${site.role}. ${site.affiliation.title}, ${site.affiliation.institution}.`} />
+
+  <section class="shell resume" aria-label="Résumé document">
+    <div class="resume-doc" data-enter>
+      <span class="label">PDF · Résumé</span>
+      <span class="resume-name">{fullName}</span>
+      <span class="meta">{site.role}</span>
+      <a class="action" href={site.resume} target="_blank" rel="noopener noreferrer">
+        Download PDF
+        <Icon name="arrow-down" />
+        <span class="visually-hidden"> (opens in a new tab)</span>
+      </a>
+    </div>
+    <nav class="resume-links" aria-label="Résumé sections" data-enter>
+      {
+        sections.map((section) => (
+          <a class="ledger-row" href={section.href}>
+            <span class="meta">{section.label}</span>
+            <span class="title">{section.text}</span>
+            <span class="org" style="justify-self:end"><Icon name="arrow-up-right" size={16} /></span>
+          </a>
+        ))
+      }
+    </nav>
+  </section>
+</Base>
+
+<style>
+  .resume {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--s-7);
+    padding-bottom: clamp(var(--s-8), 8vw, var(--s-10));
+  }
+
+  .resume-doc {
+    grid-column: 1 / span 5;
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+    aspect-ratio: 1 / 1.294;
+    padding: var(--s-6);
+    background: var(--graphite);
+    border: 1px solid var(--rule);
+  }
+
+  .resume-name {
+    margin-top: var(--s-8);
+    font-size: var(--step-2);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .resume-doc .action {
+    align-self: end;
+    justify-self: start;
+    margin-top: auto;
+  }
+
+  .resume-doc {
+    grid-template-rows: auto auto auto 1fr;
+  }
+
+  .resume-links {
+    grid-column: 7 / -1;
+    align-self: end;
+  }
+
+  .resume-links .ledger-row {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) auto;
+    padding-top: var(--s-5);
+  }
+
+  @media (max-width: 999px) {
+    .resume {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .resume-doc {
+      aspect-ratio: auto;
+      min-height: 360px;
+    }
+
+    .resume-links .ledger-row {
+      grid-template-columns: 1fr auto;
+    }
+
+    .resume-links .ledger-row .meta {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

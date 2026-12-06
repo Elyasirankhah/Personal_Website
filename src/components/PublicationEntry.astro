@@ -1,0 +1,203 @@
+---
+import Icon from "@/components/Icon.astro";
+import type { Publication } from "@/data/publications";
+
+interface Props {
+  item: Publication;
+  label: string;
+}
+
+const { item, label } = Astro.props;
+---
+
+<li class:list={["entry", { "is-draft": item.draft }]} data-entry data-type={item.type} data-topics={item.topics.join("|")}>
+  <div class="entry-head">
+    <div class="entry-main">
+      <span class="label">{label}</span>
+      <h3 class="entry-title">{item.title}</h3>
+      <p class="entry-authors">{item.authors}</p>
+      <p class="meta">{item.venue}</p>
+    </div>
+    <div class="entry-actions">
+    {item.links.map((link) =>
+      link.href ? (
+        <a class="arrow-link u-link" href={link.href} target="_blank" rel="noopener noreferrer">
+          {link.label} <Icon name="arrow-up-right" size={12} />
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+      ) : (
+        <span class="meta">{link.label}</span>
+      ),
+    )}
+    {item.bibtex && (
+      <details class="cite">
+        <summary class="arrow-link">Cite</summary>
+        <div class="cite-body">
+          <pre id={`bib-${item.id}`}>{item.bibtex}</pre>
+          <button type="button" class="copy" data-copy={`bib-${item.id}`}>
+            <Icon name="copy" size={14} />
+            <span data-copy-label>Copy BibTeX</span>
+          </button>
+        </div>
+      </details>
+    )}
+    </div>
+  </div>
+  {
+    item.image && (
+      <img class="entry-figure" src={item.image} alt={item.imageAlt ?? ""} />
+    )
+  }
+  <p class="entry-summary"><span>Summary:</span> {item.summary}</p>
+</li>
+
+<style>
+  .entry {
+    position: relative;
+    display: grid;
+    gap: var(--s-3);
+    padding-block: var(--s-5);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .entry-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--s-5);
+  }
+
+  .entry-main {
+    display: grid;
+    gap: var(--s-2);
+    min-width: 0;
+  }
+
+  .entry-main p {
+    margin: 0;
+  }
+
+  .entry-figure {
+    display: block;
+    width: auto;
+    max-width: min(100%, 52rem);
+    height: auto;
+    max-height: 320px;
+    margin-top: var(--s-3);
+    object-fit: contain;
+    object-position: left center;
+    background: #fff;
+    border: 1px solid var(--rule);
+  }
+
+  .entry-title {
+    margin: 0;
+    font-size: var(--step-1);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+
+  .entry-authors {
+    color: var(--titanium);
+  }
+
+  .entry-summary {
+    margin: 0;
+    max-width: 68ch;
+  }
+
+  .entry-summary span {
+    font-weight: 500;
+  }
+
+  .entry-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--s-5);
+    flex: none;
+  }
+
+  .cite {
+    position: relative;
+    text-align: right;
+  }
+
+  .cite summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .cite summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cite summary::after {
+    content: "+";
+    margin-left: var(--s-1);
+    color: var(--titanium);
+  }
+
+  .cite[open] summary::after {
+    content: "−";
+  }
+
+  .cite-body {
+    position: absolute;
+    top: calc(100% + var(--s-3));
+    right: 0;
+    z-index: 2;
+    width: min(40rem, 70vw);
+    text-align: left;
+  }
+
+  .cite pre {
+    margin: 0;
+    padding: var(--s-4);
+    overflow-x: auto;
+    background: var(--graphite);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--platinum);
+  }
+
+  .copy {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 36px;
+    margin-top: var(--s-2);
+    padding: 0 var(--s-3);
+    border: 1px solid var(--rule-strong);
+    background: none;
+    color: var(--platinum);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  .copy:hover {
+    border-color: var(--platinum);
+  }
+
+  @media (max-width: 999px) {
+    .entry-head {
+      flex-direction: column;
+      gap: var(--s-4);
+    }
+
+    .entry-actions {
+      justify-content: flex-start;
+    }
+
+    .cite,
+    .cite-body {
+      text-align: left;
+      right: auto;
+      left: 0;
+    }
+  }
+</style>

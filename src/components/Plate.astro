@@ -1,0 +1,48 @@
+---
+import { fitViewBox, plateParams, toSvgLayers } from "@/art/stringModel";
+
+interface Props {
+  seed: string;
+  caption?: string;
+  shape?: "standard" | "tall" | "wide";
+}
+
+const { seed, caption, shape = "standard" } = Astro.props;
+
+const ratios = { standard: [800, 600], tall: [750, 900], wide: [960, 540] } as const;
+const [width, height] = ratios[shape];
+const params = plateParams(seed);
+const { threads, rails, bounds } = toSvgLayers(params, { fov: 30, distance: 7.2 }, width, height, 96, 2);
+const viewBox = fitViewBox(bounds, width, height, [0.1, 0.12, 0.16, 0.12]);
+const color = (family: number) => (family > 0 ? "var(--platinum)" : "var(--ice)");
+---
+
+<figure class:list={["plate", { "is-tall": shape === "tall", "is-wide": shape === "wide" }]}>
+  <svg viewBox={viewBox} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    {
+      threads.map((layer) => (
+        <path
+          d={layer.d}
+          fill="none"
+          stroke={color(layer.family)}
+          stroke-opacity={layer.opacity * 0.8}
+          stroke-width="1"
+          vector-effect="non-scaling-stroke"
+        />
+      ))
+    }
+    {
+      rails.map((d) => (
+        <path d={d} fill="none" stroke="var(--platinum)" stroke-opacity="0.55" stroke-width="1" vector-effect="non-scaling-stroke" />
+      ))
+    }
+  </svg>
+  {
+    caption && (
+      <figcaption>
+        <span class="label">{caption}</span>
+        <span class="label">Generative plate</span>
+      </figcaption>
+    )
+  }
+</figure>

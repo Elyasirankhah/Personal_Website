@@ -1,0 +1,186 @@
+---
+import Base from "@/layouts/Base.astro";
+import BrandIcon from "@/components/BrandIcon.astro";
+import { fullName, site } from "@/data/site";
+
+const phone = "978-735-7581";
+const linkedin = site.profiles.find((profile) => profile.label === "LinkedIn");
+
+const channels = [
+  { name: "Email", icon: "email", href: `mailto:${site.email}`, detail: site.email, external: false },
+  { name: "Phone", icon: "phone", href: "tel:+19787357581", detail: phone, external: false },
+  {
+    name: "LinkedIn",
+    icon: "linkedin",
+    href: linkedin?.href ?? "https://www.linkedin.com/in/elyas-irankhah",
+    detail: "",
+    external: true,
+  },
+];
+---
+
+<Base title="Contact" description={`Contact ${fullName}.`} footerContact={false}>
+  <section class="shell contact">
+    <p class="label" data-enter>Contact</p>
+    <h1 class="title-3" data-enter>Research collaborations, industry opportunities and applied AI.</h1>
+    <p class="meta" data-enter>{site.affiliation.institution} · {site.affiliation.location}</p>
+  </section>
+
+  <section class="shell reach" aria-label="Ways to reach Elyas">
+    <ul class="channels">
+      {
+        channels.map((channel) => (
+          <li>
+            <a
+              class="channel"
+              href={channel.href}
+              target={channel.external ? "_blank" : undefined}
+              rel={channel.external ? "noopener noreferrer" : undefined}
+            >
+              <span class="channel-name">{channel.name}</span>
+              <BrandIcon name={channel.icon} size={56} />
+              {channel.detail && <span class="channel-detail">{channel.detail}</span>}
+              {channel.external && <span class="visually-hidden">(opens in a new tab)</span>}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="shell note-section" aria-labelledby="message">
+    <h2 id="message" class="title-3">Message me</h2>
+    <form class="note" data-contact-form data-mailto={site.email}>
+      <label class="field">
+        <span class="label">Name</span>
+        <input name="name" type="text" autocomplete="name" required maxlength="120" />
+      </label>
+      <label class="field">
+        <span class="label">Email</span>
+        <input name="email" type="email" autocomplete="email" required maxlength="160" />
+      </label>
+      <label class="field">
+        <span class="label">Message</span>
+        <textarea name="message" required maxlength="4000" rows="6"></textarea>
+      </label>
+      <button class="action" type="submit">Send</button>
+    </form>
+  </section>
+</Base>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--s-5);
+    padding-top: clamp(var(--s-7), 7vw, var(--s-9));
+    padding-bottom: clamp(var(--s-7), 6vw, var(--s-8));
+  }
+
+  .contact .title-3 {
+    max-width: 20ch;
+  }
+
+  .channels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+    margin: 0;
+    padding: var(--s-6) 0 clamp(var(--s-8), 8vw, var(--s-10));
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .channel {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: var(--s-4);
+    min-height: 100%;
+    color: var(--platinum);
+  }
+
+  .channel-name {
+    font-size: var(--step-2);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+
+  .channel :global(.brand) {
+    width: 56px;
+    height: 56px;
+  }
+
+  .channel-detail {
+    color: var(--titanium);
+    overflow-wrap: anywhere;
+  }
+
+  .channel:hover .channel-name,
+  .channel:focus-visible .channel-name,
+  .channel:hover :global(.brand),
+  .channel:focus-visible :global(.brand) {
+    color: var(--ice);
+  }
+
+  .note-section {
+    display: grid;
+    gap: var(--s-6);
+    padding-bottom: clamp(var(--s-8), 8vw, var(--s-10));
+    border-top: 1px solid var(--rule);
+    padding-top: clamp(var(--s-7), 6vw, var(--s-8));
+  }
+
+  .note-section .title-3 {
+    max-width: 12ch;
+  }
+
+  .note {
+    display: grid;
+    gap: var(--s-5);
+    max-width: 44rem;
+    padding: var(--s-6);
+    border: 1px solid var(--rule-strong);
+    background: var(--graphite);
+  }
+
+  .field {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    margin: 0;
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--rule-strong);
+    border-radius: 0;
+    background: var(--obsidian);
+    color: var(--platinum);
+    font: inherit;
+    letter-spacing: -0.01em;
+  }
+
+  .field textarea {
+    min-height: 9rem;
+    resize: vertical;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    outline: 1px solid var(--ice);
+    border-color: var(--ice);
+  }
+
+  .note .action {
+    justify-self: start;
+    cursor: pointer;
+  }
+
+  @media (max-width: 999px) {
+    .channels {
+      grid-template-columns: 1fr;
+      gap: var(--s-7);
+    }
+  }
+</style>

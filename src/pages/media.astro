@@ -1,0 +1,186 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHead from "@/components/PageHead.astro";
+import StoryCard from "@/components/StoryCard.astro";
+import VideoFacade from "@/components/VideoFacade.astro";
+import { featuredVideo, stories, videos } from "@/data/media";
+
+const rest = videos.filter((video) => video !== featuredVideo);
+---
+
+<Base title="Media" description="A symposium talk and news about Elyas Irankhah.">
+  <PageHead
+    label="Media"
+    title="Talks and news."
+  />
+
+  <section class="shell featured" aria-label="Featured video" data-enter>
+    <VideoFacade video={featuredVideo} headingLevel={2} />
+  </section>
+
+  {
+    rest.length > 0 && (
+      <section class="section" aria-labelledby="archive">
+        <div class="shell">
+          <h2 id="archive" class="label archive-label">Archive</h2>
+          <div class="gallery">
+            {rest.map((video) => (
+              <div class="gallery-item" data-reveal>
+                <VideoFacade video={video} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    stories.length > 0 && (
+      <section class="section" aria-labelledby="coverage">
+        <div class="shell">
+          <h2 id="coverage" class="label archive-label">UML News</h2>
+          <div class="coverage">
+            {
+              stories.map((story) => (
+                <article class="coverage-row">
+                  {
+                    story.image && (
+                      <a
+                        class="coverage-photo"
+                        href={story.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${story.imageAlt ?? story.title} (opens in a new tab)`}
+                      >
+                        <img src={story.image} alt="" />
+                      </a>
+                    )
+                  }
+                  <StoryCard story={story} headingLevel={3} />
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .featured {
+    padding-bottom: clamp(var(--s-8), 8vw, var(--s-10));
+  }
+
+  .featured :global(.video) {
+    display: grid;
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+
+  .featured :global(.video-frame) {
+    border-radius: 18px;
+  }
+
+  .featured :global(figcaption) {
+    margin-top: 0;
+  }
+
+  .featured :global(.video-title) {
+    font-size: var(--step-2);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .archive-label {
+    margin: 0 0 var(--s-7);
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: clamp(var(--s-7), 6vw, var(--s-9));
+  }
+
+  .gallery-item:nth-child(3n + 1) {
+    grid-column: 1 / span 7;
+  }
+
+  .gallery-item:nth-child(3n + 2) {
+    grid-column: 9 / -1;
+    margin-top: clamp(0px, 10vw, 160px);
+  }
+
+  .gallery-item:nth-child(3n) {
+    grid-column: 3 / span 6;
+  }
+
+  @media (max-width: 999px) {
+    .featured :global(.video),
+    .gallery {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .featured :global(.video) {
+      align-items: stretch;
+    }
+
+    .featured :global(.video-frame) {
+      max-width: 24rem;
+    }
+
+    .featured :global(figcaption) {
+      margin-top: var(--s-4);
+    }
+
+    .gallery-item:nth-child(3n + 2) {
+      margin-top: 0;
+    }
+  }
+
+  .coverage {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .coverage-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+
+  .coverage-photo {
+    display: block;
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--graphite);
+  }
+
+  .coverage-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 999px) {
+    .coverage,
+    .coverage-row {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .coverage-photo {
+      max-width: 18rem;
+    }
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+import Icon from "./Icon.astro";
+import ProfileLinks from "./ProfileLinks.astro";
+import { site } from "@/data/site";
+
+interface Props {
+  current: string;
+}
+
+const { current } = Astro.props;
+
+function isCurrent(href: string) {
+  if (href === "/") return current === "/";
+  return current === href || current.startsWith(`${href}/`);
+}
+---
+
+<dialog id="site-menu" class="menu-dialog" aria-label="Site menu">
+  <div class="header-bar">
+    <a href="/" class="wordmark">
+      {site.name}
+      <span>{site.credential}</span>
+    </a>
+    <button type="button" class="menu-button menu-close" data-menu-close>
+      <Icon name="close" size={14} />
+      Close
+    </button>
+  </div>
+
+  <nav aria-label="Mobile">
+    <ul class="menu-list">
+      {
+        site.nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+              {item.label}
+              <span class="marker" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="menu-foot">
+    <a href={site.resume} class="action footer-resume" target="_blank" rel="noopener noreferrer">
+      Résumé
+      <Icon name="arrow-down" />
+      <span class="visually-hidden"> (opens in a new tab)</span>
+    </a>
+    <a href={`mailto:${site.email}`} class="meta u-link menu-email">{site.email}</a>
+    <ProfileLinks />
+  </div>
+</dialog>

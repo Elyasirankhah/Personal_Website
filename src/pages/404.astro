@@ -1,0 +1,24 @@
+---
+import Base from "@/layouts/Base.astro";
+import Icon from "@/components/Icon.astro";
+---
+
+<Base title="Not found" description="This page does not exist.">
+  <section class="shell lost">
+    <p class="label">404</p>
+    <h1 class="title-3">This page does not exist.</h1>
+    <a class="action" href="/">
+      Home
+      <Icon name="arrow-left" />
+    </a>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-5);
+    padding-block: clamp(var(--s-9), 14vw, 220px);
+  }
+</style>

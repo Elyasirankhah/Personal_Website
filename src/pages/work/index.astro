@@ -1,0 +1,72 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHead from "@/components/PageHead.astro";
+import ProjectFigure from "@/components/ProjectFigure.astro";
+import WorkText from "@/components/WorkText.astro";
+import { projects } from "@/data/work";
+---
+
+<Base title="Projects" description="Case studies and Softwares by Elyas Irankhah.">
+  <PageHead
+    label="Projects"
+    title="Case studies and Softwares."
+  />
+
+  <section class="shell work-list" aria-label="Projects">
+    {
+      projects.map((project, index) => (
+        <article class:list={["work-row", { "is-flipped": index % 2 === 1 }]} data-reveal>
+          <a class="plate-link" href={`/work/${project.slug}`} tabindex="-1" aria-hidden="true">
+            <ProjectFigure project={project} decorative />
+          </a>
+          <WorkText project={project} headingLevel={2} />
+        </article>
+      ))
+    }
+  </section>
+
+</Base>
+
+<style>
+  .work-list {
+    display: grid;
+    gap: clamp(var(--s-8), 9vw, var(--s-10));
+    padding-bottom: clamp(var(--s-8), 9vw, var(--s-10));
+  }
+
+  .work-row {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: end;
+  }
+
+  .work-row .plate-link {
+    grid-column: 1 / span 6;
+    grid-row: 1;
+  }
+
+  .work-row :global(.work-text) {
+    grid-column: 8 / -1;
+    grid-row: 1;
+  }
+
+  .work-row.is-flipped .plate-link {
+    grid-column: 7 / span 5;
+  }
+
+  .work-row.is-flipped :global(.work-text) {
+    grid-column: 1 / span 5;
+  }
+
+  @media (max-width: 999px) {
+    .work-row,
+    .work-row.is-flipped {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--s-5);
+    }
+
+  }
+</style>

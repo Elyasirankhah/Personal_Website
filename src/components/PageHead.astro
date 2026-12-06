@@ -1,0 +1,16 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  lead?: string;
+}
+
+const { label, title, lead } = Astro.props;
+---
+
+<header class="shell page-head">
+  <p class="label" data-enter>{label}</p>
+  <h1 class="title-3" data-enter>{title}</h1>
+  {lead && <p class="lead" data-enter>{lead}</p>}
+  <slot />
+</header>

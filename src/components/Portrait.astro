@@ -1,0 +1,32 @@
+---
+import { site } from "@/data/site";
+
+interface Props {
+  href?: string;
+  priority?: boolean;
+  plate?: string;
+  class?: string;
+}
+
+const { href, priority = false, plate = "Plate I", class: className } = Astro.props;
+const Wrapper = href ? "a" : "figure";
+---
+
+<Wrapper href={href} class:list={["portrait", className]}>
+  <div class="portrait-frame">
+    <img
+      src={site.portrait.src}
+      alt={`Portrait of ${site.name}`}
+      width={site.portrait.width}
+      height={site.portrait.height}
+      decoding="async"
+      loading={priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : "auto"}
+      transition:name="portrait"
+    />
+  </div>
+  <span class="portrait-caption">
+    <span>{plate}</span>
+    <span>{site.affiliation.location}</span>
+  </span>
+</Wrapper>

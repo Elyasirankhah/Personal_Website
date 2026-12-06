@@ -1,0 +1,29 @@
+---
+import Base from "@/layouts/Base.astro";
+import { appointments, education, type Entry } from "@/data/experience";
+
+const sections: { id: string; title: string; entries: Entry[] }[] = [
+  { id: "appointments", title: "Appointments", entries: appointments },
+  { id: "education", title: "Education", entries: education },
+];
+---
+
+<Base title="Experience" description="Appointments and education.">
+  <h1 class="visually-hidden">Experience</h1>
+  {
+    sections.map((section) => (
+      <section class="shell ledger-section" aria-labelledby={section.id} data-reveal>
+        <h2 id={section.id} class="label">{section.title}</h2>
+        <ol class="ledger">
+          {section.entries.map((entry) => (
+            <li class="ledger-row">
+              <span class="meta">{entry.period}</span>
+              <span class="title">{entry.title}</span>
+              <span class="org">{entry.organization}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+</Base>

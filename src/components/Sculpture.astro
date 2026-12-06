@@ -1,0 +1,48 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const width = 1200;
+const height = 800;
+let seed = 2166136261;
+const rand = () => {
+  seed ^= seed << 13;
+  seed ^= seed >>> 17;
+  seed ^= seed << 5;
+  return ((seed >>> 0) % 10000) / 10000;
+};
+const stars = Array.from({ length: 140 }, () => {
+  const bright = rand() > 0.9;
+  return {
+    x: rand() * width,
+    y: rand() * height,
+    r: bright ? 1.5 + rand() * 1.1 : 0.45 + rand() * 0.7,
+    opacity: bright ? 0.55 + rand() * 0.35 : 0.16 + rand() * 0.28,
+    ice: rand() > 0.72,
+  };
+});
+---
+
+<div class:list={["sculpture", "sky", className]} data-sculpture>
+  <svg
+    class="sculpture-svg"
+    viewBox={`0 0 ${width} ${height}`}
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+  >
+    {
+      stars.map((star) => (
+        <circle
+          cx={star.x.toFixed(1)}
+          cy={star.y.toFixed(1)}
+          r={star.r.toFixed(2)}
+          fill={star.ice ? "var(--ice)" : "var(--platinum)"}
+          opacity={star.opacity.toFixed(2)}
+        />
+      ))
+    }
+  </svg>
+</div>

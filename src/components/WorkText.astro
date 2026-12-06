@@ -1,0 +1,28 @@
+---
+import Icon from "./Icon.astro";
+import type { Project } from "@/data/work";
+
+interface Props {
+  project: Project;
+  headingLevel?: 2 | 3;
+}
+
+const { project, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as const;
+const href = `/work/${project.slug}`;
+---
+
+<div class="work-text">
+  <span class="label">{project.discipline}</span>
+  <Heading class="work-title">
+    <a href={href} transition:name={`project-${project.slug}`}>{project.title}</a>
+  </Heading>
+  <p class="work-summary">{project.summary}</p>
+  <ul class="capabilities" aria-label="Capabilities">
+    {project.capabilities.map((capability) => <li>{capability}</li>)}
+  </ul>
+  <a class="arrow-link u-link" href={href} aria-label={`Case study: ${project.title}`}>
+    Case study
+    <Icon name="arrow-up-right" size={14} />
+  </a>
+</div>

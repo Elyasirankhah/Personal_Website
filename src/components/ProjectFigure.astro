@@ -1,0 +1,30 @@
+---
+import type { Project } from "@/data/work";
+
+interface Props {
+  project: Project;
+  shape?: "standard" | "tall" | "wide";
+  decorative?: boolean;
+}
+
+const { project, shape = "wide", decorative = false } = Astro.props;
+
+const imageSize: Record<string, [number, number]> = {
+  "/work/causalens.jpg": [1280, 720],
+  "/work/biolead.jpg": [1600, 737],
+  "/work/agentproof.gif": [1084, 600],
+  "/work/trec-rag-2026.jpg": [1241, 545],
+  "/work/intergradai.jpg": [1280, 720],
+  "/work/kallehpuk-glasses.jpg": [1024, 576],
+  "/work/sentiment-player.jpg": [1366, 720],
+  "/work/stretch-moveit.jpg": [1280, 720],
+  "/work/stretch-nav.jpg": [1280, 720],
+  "/work/stretch-obstacle.jpg": [1280, 720],
+  "/work/rehab-exoskeleton.jpg": [960, 720],
+};
+const [width, height] = imageSize[project.image] ?? [];
+---
+
+<figure class:list={["plate", "project-figure", { "is-tall": shape === "tall", "is-wide": shape === "wide" }]}>
+  <img src={project.image} alt={decorative ? "" : project.imageAlt} width={width} height={height} loading="lazy" decoding="async" />
+</figure>
