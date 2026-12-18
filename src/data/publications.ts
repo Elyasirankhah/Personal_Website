@@ -353,8 +353,10 @@ export const publications: Publication[] = [
     summary: "Compares machine-learning and deep-learning methods for diagnosing epilepsy.",
     topics: ["Diagnosis"],
     cited: 2,
-    links: [],
-    bibtex: bibtex("epilepsy-ml", "Comparing Machine Learning and Deep Learning Approaches to Diagnose Epilepsy Disease", me("S Salehzehi, E Irankhah, M Sabet"), "2023", "  booktitle = {Proceeding of the 3rd International Conference on Electronics, Biomedical}\n"),
+    links: [
+      { label: "Paper", href: "https://link.springer.com/chapter/10.1007/978-981-99-0248-4_44" },
+    ],
+    bibtex: bibtex("epilepsy-ml", "Comparing Machine Learning and Deep Learning Approaches to Diagnose Epilepsy Disease", me("S Salehzehi, E Irankhah, M Sabet"), "2023", "  booktitle = {Proceeding of the 3rd International Conference on Electronics, Biomedical},\n  doi     = {10.1007/978-981-99-0248-4_44},\n  url     = {https://link.springer.com/chapter/10.1007/978-981-99-0248-4_44}\n"),
   },
 ];
 
