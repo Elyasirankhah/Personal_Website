@@ -369,7 +369,7 @@ export const software: Publication[] = [
     summary: "A Python package that records the covariate choices and weight checks in a causal study.",
     topics: ["Causal inference"],
     image: "/publications/caretrace.jpg",
-    imageAlt: "CARE-TRACE workflow from literature and the All of Us cohort through covariate decisions to weight diagnostics.",
+    imageAlt: "CARE-TRACE flowchart from literature and the All of Us cohort through covariate decisions, weight diagnostics, the incremental intervention effect, and group-specific analysis.",
     links: [
       { label: "Package", href: "https://pypi.org/project/caretrace/" },
       { label: "Record", href: "https://doi.org/10.5281/zenodo.24839041" },
