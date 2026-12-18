@@ -157,20 +157,20 @@ export const publications: Publication[] = [
   },
   {
     id: "pvminerllm2",
-    type: "preprint",
+    type: "journal",
     year: "2026",
     title: "PVminerLLM2: Improving Structured Extraction of Patient Voice via Preference Optimization",
-    authors: me("S Fodeh, L Ma, G Puthiaraju, S Talakokkul, A Khan, E Irankhah, ..."),
-    venue: "arXiv:2606.16074",
+    authors: me("S Fodeh, L Ma, G Puthiaraju, S Talakokkul, A Khan, E Irankhah, S Ramachandran, A Hagaman, S Lowe, A Roundtree"),
+    venue: "Bioinformatics, btag917",
     summary: "Improves a model that turns a patient's own words into structured fields, by training it to prefer the better extraction.",
     topics: ["Clinical language"],
     image: "/publications/pvminerllm2.jpg",
     imageAlt: "PVminerLLM2 training pipeline: preference optimization on top of the supervised PVminerLLM model.",
     links: [
-      { label: "Paper", href: "https://arxiv.org/abs/2606.16074" },
+      { label: "Paper", href: "https://academic.oup.com/bioinformatics/advance-article/doi/10.1093/bioinformatics/btag917/9244260" },
       { label: "Code", href: "https://github.com/Elyasirankhah/PVminerLLM2" },
     ],
-    bibtex: bibtex("pvminerllm2", "PVminerLLM2: Improving Structured Extraction of Patient Voice via Preference Optimization", me("S Fodeh, L Ma, G Puthiaraju, S Talakokkul, A Khan, E Irankhah, ..."), "2026", "  eprint = {2606.16074},\n  archivePrefix = {arXiv}\n"),
+    bibtex: bibtex("pvminerllm2", "PVminerLLM2: Improving Structured Extraction of Patient Voice via Preference Optimization", me("S Fodeh, L Ma, G Puthiaraju, S Talakokkul, A Khan, E Irankhah, S Ramachandran, A Hagaman, S Lowe, A Roundtree"), "2026", "  journal = {Bioinformatics},\n  pages = {btag917},\n  doi = {10.1093/bioinformatics/btag917},\n  url = {https://academic.oup.com/bioinformatics/advance-article/doi/10.1093/bioinformatics/btag917/9244260}\n"),
   },
   {
     id: "eppc-oasis",
@@ -266,8 +266,11 @@ export const publications: Publication[] = [
     cited: 1,
     image: "/publications/tic-tac-toe.png",
     imageAlt: "The tic-tac-toe AI game, with opponents Olivia, Emma, and Chris.",
-    links: [{ label: "Code", href: "https://github.com/Elyasirankhah/Tic-Tac-Toe-AI-Game" }],
-    bibtex: bibtex("tic-tac-toe-ai", "Interactive AI Learning Through Game Play: Engaging K-8 Students with Tic-Tac-Toe AI Game", me("E Irankhah, S Narain, KL Wolkowicz"), "2025", "  booktitle = {2025 Northeast Section Conference}\n"),
+    links: [
+      { label: "Paper", href: "https://peer.asee.org/interactive-ai-learning-through-game-play-engaging-k-8-students-with-tic-tac-toe-ai-game" },
+      { label: "Code", href: "https://github.com/Elyasirankhah/Tic-Tac-Toe-AI-Game" },
+    ],
+    bibtex: bibtex("tic-tac-toe-ai", "Interactive AI Learning Through Game Play: Engaging K-8 Students with Tic-Tac-Toe AI Game", me("E Irankhah, S Narain, KL Wolkowicz"), "2025", "  booktitle = {2025 Northeast Section Conference},\n  url = {https://peer.asee.org/interactive-ai-learning-through-game-play-engaging-k-8-students-with-tic-tac-toe-ai-game}\n"),
   },
   {
     id: "dental-llm",
@@ -296,8 +299,11 @@ export const publications: Publication[] = [
     imageAlt: "Overview of the thesis study: early inpatient rehabilitation after traumatic brain injury, the All of Us cohort, and three analysis phases.",
     topics: ["Causal inference"],
     cited: 2,
-    links: [{ label: "Repository", href: "https://github.com/Elyasirankhah/PhD_Dissertation_TBI_Causal_Analysis" }],
-    bibtex: bibtex("tbi-dissertation", "Machine Learning and Causal Inference for Personalized Outcome Modeling in Traumatic Brain Injury", "Elyas Irankhah", "2025", "  school = {University of Massachusetts Lowell}\n"),
+    links: [
+      { label: "Paper", href: "https://www.proquest.com/docview/3284362996" },
+      { label: "Repository", href: "https://github.com/Elyasirankhah/PhD_Dissertation_TBI_Causal_Analysis" },
+    ],
+    bibtex: bibtex("tbi-dissertation", "Machine Learning and Causal Inference for Personalized Outcome Modeling in Traumatic Brain Injury", "Elyas Irankhah", "2025", "  school = {University of Massachusetts Lowell},\n  url = {https://www.proquest.com/docview/3284362996}\n"),
   },
   {
     id: "tbi-rehab",
@@ -327,8 +333,10 @@ export const publications: Publication[] = [
     summary: "Five software exhibits that introduce children to artificial intelligence and machine learning.",
     topics: ["AI education"],
     cited: 12,
-    links: [],
-    bibtex: bibtex("chi-exhibits", "Introducing children to AI and ML with five software exhibits", me("S Vahedian Movahed, J Dimino, A Farrell, E Irankhah, S Ghosh, G Jain, ..."), "2024", "  booktitle = {Extended Abstracts of the CHI Conference on Human Factors in Computing Systems}\n"),
+    links: [
+      { label: "Paper", href: "https://dl.acm.org/doi/full/10.1145/3613905.3650991" },
+    ],
+    bibtex: bibtex("chi-exhibits", "Introducing children to AI and ML with five software exhibits", me("S Vahedian Movahed, J Dimino, A Farrell, E Irankhah, S Ghosh, G Jain, ..."), "2024", "  booktitle = {Extended Abstracts of the CHI Conference on Human Factors in Computing Systems},\n  doi = {10.1145/3613905.3650991},\n  url = {https://dl.acm.org/doi/full/10.1145/3613905.3650991}\n"),
   },
   {
     id: "sigcse-exhibits",
@@ -340,8 +348,10 @@ export const publications: Publication[] = [
     summary: "Looks at how children perceive, trust, and form a model of AI while using five classroom exhibits.",
     topics: ["AI education"],
     cited: 12,
-    links: [],
-    bibtex: bibtex("sigcse-exhibits", "Perception, trust, attitudes, and models: Introducing children to AI and machine learning with five software exhibits", me("F Martin, S Vahedian Movahed, J Dimino, A Farrell, E Irankhah, S Ghosh, ..."), "2024", "  booktitle = {Proceedings of the 55th ACM Technical Symposium on Computer Science Education}\n"),
+    links: [
+      { label: "Paper", href: "https://dl.acm.org/doi/10.1145/3626253.3635512" },
+    ],
+    bibtex: bibtex("sigcse-exhibits", "Perception, trust, attitudes, and models: Introducing children to AI and machine learning with five software exhibits", me("F Martin, S Vahedian Movahed, J Dimino, A Farrell, E Irankhah, S Ghosh, ..."), "2024", "  booktitle = {Proceedings of the 55th ACM Technical Symposium on Computer Science Education},\n  doi = {10.1145/3626253.3635512},\n  url = {https://dl.acm.org/doi/10.1145/3626253.3635512}\n"),
   },
   {
     id: "epilepsy-ml",
